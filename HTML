@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics 9 Diagnostic Exam</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #4b5563;
+            --correct: #10b981;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .options label:hover {
+            background-color: #f3f4f6;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        #results {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .score-box {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 20px;
+            background-color: #e0e7ff;
+            color: var(--primary);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .explanation-card {
+            border-left: 4px solid var(--incorrect);
+            background-color: #fef2f2;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Diagnostic Test in Mathematics 9</h1>
+    <div class="subtitle">School Year 2026 – 2027</div>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+        <button type="button" id="submitBtn" onclick="submitQuiz()">Submit Exam</button>
+    </form>
+
+    <div id="results">
+        <div class="score-box" id="scoreBox"></div>
+        <div id="explanationsContainer"></div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { id: 1, q: "In a geometry activity, a small dot is used to mark the exact corner where two edges of a table meet. The dot has no length, width, or thickness, but it shows an exact location. What geometric idea is being represented?", a: "C", options: { A: "Line", B: "Plane", C: "Point", D: "Ray" }, explanation: "A point in geometry represents a specific location in space and has zero dimensions (no length, width, or thickness)." },
+        { id: 2, q: "A carpenter marks two endpoints on a wooden board and draws only the straight path between those two endpoints. The drawn part does not extend beyond the marks. What geometric figure is best described?", a: "A", options: { A: "Line segment", B: "Line", C: "Plane", D: "Ray" }, explanation: "A line segment is a part of a line that is bounded by two distinct endpoints and contains every point on the line between its endpoints." },
+        { id: 3, q: "During a construction task, a compass and straightedge are used to draw a line that meets another line at a right angle without measuring with a protractor. What mathematical skill is being applied?", a: "B", options: { A: "Estimating an angle visually", B: "Constructing perpendicular lines", C: "Measuring the length of a ray", D: "Plotting points on a coordinate plane" }, explanation: "Using a compass and straightedge to create a right angle (90 degrees) between two intersecting lines is the standard geometric construction of perpendicular lines." },
+        { id: 4, q: "Two angles in a window frame have measures of 35° and 55°. Their measures add up to 90°. What relationship do the two angles have?", a: "B", options: { A: "Supplementary angles", B: "Complementary angles", C: "Vertical angles", D: "Linear pair" }, explanation: "Complementary angles are two angles whose sum of measures is exactly 90 degrees." },
+        { id: 5, q: "A pair of parallel railings is crossed by a diagonal support. One angle above the first railing and on the same side of the diagonal support matches the position of another angle above the second railing. What type of angle pair is described?", a: "B", options: { A: "Adjacent angles", B: "Corresponding angles", C: "Complementary angles", D: "Vertical angles" }, explanation: "Corresponding angles lie on the same side of the transversal (diagonal support) and in the same relative position at each intersection." },
+        { id: 6, q: "Which relation is a function?", a: "C", options: { A: "{(2, 3), (2, 5), (4, 7), (6, 9)}", B: "{(1, 4), (3, 4), (1, 6), (5, 8)}", C: "{(-2, 1), (0, 3), (2, 5), (4, 7)}", D: "{(5, 2), (5, 3), (5, 4), (5, 6)}" }, explanation: "A relation is a function if each x-value (input) corresponds to exactly one y-value (output). In option C, all x-values are unique." },
+        { id: 7, q: "For the relation {(1, 6), (2, 8), (3, 10), (4, 12)}, what is the range?", a: "A", options: { A: "{6, 8, 10, 12}", B: "{1, 2, 3, 4}", C: "{1, 6, 2, 8}", D: "{4, 12}" }, explanation: "The range of a relation is the set of all second coordinates (y-values) from the ordered pairs: {6, 8, 10, 12}." },
+        { id: 8, q: "The total printing cost depends on the number of pages printed. The shop charges the same amount for each page. In this situation, what is the independent variable?", a: "D", options: { A: "Total printing cost", B: "Cost per page", C: "Printing machine used", D: "Number of pages printed" }, explanation: "The independent variable is the input value that you can control or changes first, which in this case is the number of pages printed." },
+        { id: 9, q: "A line passes through the points (2, 5) and (6, 13). What is the slope of the line?", a: "C", options: { A: "8", B: "4", C: "2", D: "1/2" }, explanation: "Slope m = (y₂ - y₁) / (x₂ - x₁) = (13 - 5) / (6 - 2) = 8 / 4 = 2." },
+        { id: 10, q: "A delivery service charges a fixed booking fee of ₱40 plus ₱12 for every kilometer traveled. What linear function represents the total cost C for k kilometers?", a: "A", options: { A: "C = 12k + 40", B: "C = 40k + 12", C: "C = 52k", D: "C = 40k - 12" }, explanation: "The fixed fee (40) is the y-intercept, and the rate per kilometer (12) is the slope. So, C = 12k + 40." },
+        { id: 11, q: "Which value of x must be excluded from the domain of the function y = 5/(x - 3)?", a: "D", options: { A: "-3", B: "0", C: "2", D: "3" }, explanation: "Division by zero is undefined. Setting the denominator x - 3 = 0 gives x = 3, which must be excluded." },
+        { id: 12, q: "A table of values shows the ordered pairs (-2, 7), (0, 3), (4, -1), and (6, -5). What is the domain of the relation?", a: "B", options: { A: "{7, 3, -1, -5}", B: "{-2, 0, 4, 6}", C: "{-2, 7, 0, 3}", D: "{-5, -1, 3, 7}" }, explanation: "The domain consists of all the first coordinates (x-values) of the ordered pairs: {-2, 0, 4, 6}." },
+        { id: 13, q: "If f(x) = 3x - 4, what is f(5)?", a: "A", options: { A: "11", B: "15", C: "19", D: "-1" }, explanation: "Substitute 5 for x: f(5) = 3(5) - 4 = 15 - 4 = 11." },
+        { id: 14, q: "A line crosses the y-axis at the point (0, -6). What does -6 represent in the linear function?", a: "D", options: { A: "Slope", B: "X-intercept", C: "Domain", D: "Y-intercept" }, explanation: "The y-intercept is the y-coordinate of the point where the line crosses the y-axis, occurring where x = 0." },
+        { id: 15, q: "The graph of a linear function rises from left to right. What can be concluded about its slope?", a: "B", options: { A: "The slope is zero.", B: "The slope is positive.", C: "The slope is undefined.", D: "The slope is negative." }, explanation: "A line that rises from left to right has a positive slope (moving up as x increases)." },
+        { id: 16, q: "What type of graph is represented by the equation y = 4?", a: "A", options: { A: "A horizontal line", B: "A vertical line", C: "A curved graph", D: "A line with undefined slope" }, explanation: "The equation y = 4 means for every x, y is 4, which forms a perfectly horizontal line passing through y = 4." },
+        { id: 17, q: "Which equation does not represent a linear function?", a: "C", options: { A: "y = 2x + 5", B: "f(x) = -3x", C: "y = x² + 1", D: "f(x) = 7x - 4" }, explanation: "A linear function's highest exponent on x is 1. y = x² + 1 has an exponent of 2, making it a quadratic function." },
+        { id: 18, q: "A graph crosses the x-axis at the point (8, 0). What is the x-intercept of the graph?", a: "D", options: { A: "0", B: "-8", C: "(0, 8)", D: "8" }, explanation: "The x-intercept is the x-coordinate where the graph intersects the x-axis, which is 8 here." },
+        { id: 19, q: "Which table represents a linear function?", a: "B", options: { A: "x: 1, 2, 3, 4 | y: 2, 4, 8, 16", B: "x: 1, 2, 3, 4 | y: 5, 8, 11, 14", C: "x: 1, 2, 3, 4 | y: 1, 4, 9, 16", D: "x: 1, 2, 3, 4 | y: 3, 6, 12, 24" }, explanation: "A linear function has a constant rate of change (constant first difference). In option B, y increases by 3 for every 1 unit increase in x ((8-5)/(2-1) = 3)." },
+        { id: 20, q: "A water tank is filled at a constant rate. The table shows the amount of water after several minutes (1: 15, 2: 30, 3: 45, 4: 60). If the pattern continues, how many liters of water will be in the tank after 6 minutes?", a: "A", options: { A: "90 liters", B: "75 liters", C: "80 liters", D: "100 liters" }, explanation: "The rate is 15 liters per minute. For 6 minutes, 6 * 15 = 90 liters." },
+        { id: 21, q: "For the linear function f(x) = 2x - 10, what value of x makes f(x) = 0?", a: "C", options: { A: "-5", B: "0", C: "5", D: "10" }, explanation: "Set f(x) = 0: 2x - 10 = 0 => 2x = 10 => x = 5." },
+        { id: 22, q: "A school booth sells notebooks for ₱18 each. If the total sales from notebooks is ₱450, how many notebooks were sold?", a: "B", options: { A: "20", B: "25", C: "30", D: "35" }, explanation: "Divide total sales by the price per notebook: 450 / 18 = 25 notebooks." },
+        { id: 23, q: "A tricycle ride costs ₱20 for the first kilometer and ₱8 for each additional kilometer. If C represents the total cost and k represents the number of additional kilometers, what function represents the total cost?", a: "D", options: { A: "C = 8k", B: "C = 20k + 8", C: "C = 28k", D: "C = 8k + 20" }, explanation: "The fixed starting cost is 20, and 8 is multiplied by the additional kilometers k. So C = 8k + 20." },
+        { id: 24, q: "Line a has a slope of 3. Line b is parallel to line a. What must be the slope of line b?", a: "D", options: { A: "-3", B: "-1/3", C: "1/3", D: "3" }, explanation: "Parallel lines always have identical slopes." },
+        { id: 25, q: "A line has a slope of 2. What slope must another line have so that the two lines are perpendicular?", a: "D", options: { A: "2", B: "-2", C: "1/2", D: "-1/2" }, explanation: "Perpendicular lines have negative reciprocal slopes. The negative reciprocal of 2 is -1/2." },
+        { id: 26, q: "A quadrilateral has both pairs of opposite sides parallel. What is the most general classification of the quadrilateral?", a: "B", options: { A: "Trapezoid", B: "Parallelogram", C: "Kite", D: "Pentagon" }, explanation: "A quadrilateral with both pairs of opposite sides parallel is defined as a parallelogram." },
+        { id: 27, q: "In a parallelogram, one angle measures 110°. What is the measure of the opposite angle?", a: "D", options: { A: "70°", B: "90°", C: "100°", D: "110°" }, explanation: "Opposite angles in a parallelogram are congruent (equal in measure)." },
+        { id: 28, q: "A quadrilateral has four right angles, but its adjacent sides are not necessarily equal. What quadrilateral is described?", a: "A", options: { A: "Rectangle", B: "Rhombus", C: "Kite", D: "Trapezoid" }, explanation: "A quadrilateral with four right angles is a rectangle." },
+        { id: 29, q: "A quadrilateral has four congruent sides, but its angles are not necessarily right angles. What quadrilateral is described?", a: "C", options: { A: "Rectangle", B: "Square", C: "Rhombus", D: "Trapezoid" }, explanation: "A quadrilateral with four congruent (equal length) sides is a rhombus." },
+        { id: 30, q: "Which statement best explains why every square is also a rectangle and a rhombus?", a: "C", options: { A: "A square has four sides and four angles.", B: "A square has only one pair of parallel sides.", C: "A square has four right angles and four congruent sides.", D: "A square has diagonals that are always unequal." }, explanation: "A square possesses both the properties of a rectangle (four right angles) and a rhombus (four congruent sides)." },
+        { id: 31, q: "A quadrilateral has exactly one pair of parallel sides, based on the exclusive definition of a trapezoid. What is the most accurate classification of the quadrilateral?", a: "A", options: { A: "Trapezoid", B: "Rectangle", C: "Rhombus", D: "Square" }, explanation: "A quadrilateral with exactly one pair of parallel sides is a trapezoid." },
+        { id: 32, q: "An isosceles trapezoid has two base angles on the same base. What must be true about those base angles?", a: "C", options: { A: "They are always supplementary.", B: "They are always right angles.", C: "They are congruent.", D: "They are vertical angles." }, explanation: "The base angles of an isosceles trapezoid on the same base are congruent (equal)." },
+        { id: 33, q: "A quadrilateral has two pairs of adjacent congruent sides, but opposite sides are not necessarily parallel. What quadrilateral is described?", a: "B", options: { A: "Rectangle", B: "Kite", C: "Trapezoid", D: "Parallelogram" }, explanation: "A kite is defined as a quadrilateral with two distinct pairs of adjacent congruent sides." },
+        { id: 34, q: "In a parallelogram, the diagonals intersect at point M. If one diagonal has endpoints A and C, what must point M do to diagonal AC?", a: "A", options: { A: "Divide AC into two congruent parts", B: "Make AC perpendicular to one side", C: "Extend AC beyond point C", D: "Change AC into a ray" }, explanation: "The diagonals of a parallelogram bisect each other, meaning they divide each other into two equal halves." },
+        { id: 35, q: "A rectangle has diagonals AC and BD. If AC measures 14 cm, what is the measure of BD?", a: "C", options: { A: "7 cm", B: "10 cm", C: "14 cm", D: "28 cm" }, explanation: "The diagonals of a rectangle are equal in length. If AC = 14 cm, then BD = 14 cm as well." },
+        { id: 36, q: "A rhombus is drawn on grid paper. Its diagonals intersect at a right angle. What property of the rhombus is being shown?", a: "D", options: { A: "Its opposite angles are always right angles.", B: "Its diagonals are always unequal.", C: "Its adjacent sides are always perpendicular.", D: "Its diagonals are perpendicular." }, explanation: "A fundamental property of a rhombus is that its diagonals are perpendicular to each other." },
+        { id: 37, q: "A square has diagonals AC and BD. Which statement correctly describes these diagonals?", a: "A", options: { A: "They are congruent and perpendicular.", B: "They are parallel and unequal.", C: "They are perpendicular but never congruent.", D: "They are congruent but do not intersect." }, explanation: "The diagonals of a square are both congruent (equal in length) and perpendicular to each other." },
+        { id: 38, q: "The endpoints of one diagonal of a quadrilateral are (-2, 4) and (6, 8). The midpoint of this diagonal is (2, 6). What should be true about the other diagonal if the quadrilateral is a parallelogram?", a: "B", options: { A: "It should have a different midpoint.", B: "It should also have midpoint (2, 6).", C: "It should be longer than the first diagonal.", D: "It should be parallel to the first diagonal." }, explanation: "Since the diagonals of a parallelogram bisect each other, they must share the exact same midpoint." },
+        { id: 39, q: "A quadrilateral on a coordinate plane has each pair of opposite sides with equal slopes. What classification is best supported by this evidence?", a: "C", options: { A: "Kite", B: "Trapezoid", C: "Parallelogram", D: "Pentagon" }, explanation: "Equal slopes indicate parallel lines. If both pairs of opposite sides are parallel (equal slopes), the quadrilateral is a parallelogram." },
+        { id: 40, q: "Which evidence is enough to justify that a quadrilateral is a parallelogram?", a: "D", options: { A: "It has four sides.", B: "It has one pair of congruent angles.", C: "It has diagonals that intersect.", D: "It has both pairs of opposite sides parallel." }, explanation: "By definition, a quadrilateral with both pairs of opposite sides parallel is a parallelogram." }
+    ];
+
+    const container = document.getElementById('questionsContainer');
+
+    // Render Questions
+    quizData.forEach((qData, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        
+        let optionsHtml = '';
+        for (const [key, value] of Object.entries(qData.options)) {
+            optionsHtml += `
+                <label>
+                    <input type="radio" name="q${qData.id}" value="${key}">
+                    ${key}. ${value}
+                </label>
+            `;
+        }
+
+        card.innerHTML = `
+            <div class="question-title">${index + 1}. ${qData.q}</div>
+            <div class="options">${optionsHtml}</div>
+        `;
+        container.appendChild(card);
+    });
+
+    function submitQuiz() {
+        let score = 0;
+        let incorrectAnswers = [];
+
+        quizData.forEach((qData) => {
+            const selectedOption = document.querySelector(`input[name="q${qData.id}"]:checked`);
+            if (selectedOption) {
+                if (selectedOption.value === qData.a) {
+                    score++;
+                } else {
+                    incorrectAnswers.push({
+                        number: qData.id,
+                        question: qData.q,
+                        selected: selectedOption.value,
+                        correct: qData.a,
+                        explanation: qData.explanation
+                    });
+                }
+            } else {
+                incorrectAnswers.push({
+                    number: qData.id,
+                    question: qData.q,
+                    selected: "None",
+                    correct: qData.a,
+                    explanation: qData.explanation
+                });
+            }
+        });
+
+        // Hide form, show results
+        document.getElementById('quizForm').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+
+        document.getElementById('scoreBox').innerText = `You scored ${score} out of ${quizData.length}`;
+
+        const explanationsContainer = document.getElementById('explanationsContainer');
+        if (incorrectAnswers.length > 0) {
+            let expHtml = '<h3>Review of Missed Questions:</h3>';
+            incorrectAnswers.forEach(item => {
+                expHtml += `
+                    <div class="explanation-card">
+                        <div class="explanation-title">Question ${item.number}</div>
+                        <p><strong>Q:</strong> ${item.question}</p>
+                        <p><strong>Your Answer:</strong> ${item.selected} | <strong>Correct Answer:</strong> ${item.correct}</p>
+                        <p><em>Explanation:</em> ${item.explanation}</p>
+                    </div>
+                `;
+            });
+            explanationsContainer.innerHTML = expHtml;
+        } else {
+            explanationsContainer.innerHTML = '<p style="color: var(--correct); font-weight: bold; text-align: center;">Perfect Score! Excellent job!</p>';
+        }
+
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
